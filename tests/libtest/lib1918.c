@@ -65,6 +65,7 @@ static CURLcode test_lib1918(const char *URL)
      curl_easy_option_by_name("ACCEPT_INVALID")) {
     curl_mprintf("unexpected name lookup match\n");
   }
+  /* NOLINTBEGIN(clang-analyzer-optin.core.EnumCastOutOfRange) */
   if(curl_easy_option_by_id((CURLoption)0) ||
      curl_easy_option_by_id((CURLoption)-1) ||
      curl_easy_option_by_id((CURLoption)-10002) ||
@@ -79,6 +80,7 @@ static CURLcode test_lib1918(const char *URL)
      curl_easy_option_by_id((CURLoption)999999)) {
     curl_mprintf("unexpected ID lookup match\n");
   }
+  /* NOLINTEND(clang-analyzer-optin.core.EnumCastOutOfRange) */
   curl_global_cleanup();
   return CURLE_OK;
 }
