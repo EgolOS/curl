@@ -81,11 +81,11 @@ struct multi_xfer_state {
   const char *name;
 #endif
   const uint8_t id;            /* enum CURLMstate */
-  const bool is_terminal;    /* != 0: state without further progress */
-  const bool check_timeout;  /* 0 no, != 0 yes */
+  const int8_t is_terminal;    /* != 0: state without further progress */
+  const int8_t check_timeout;  /* 0 no, != 0 yes */
   const int8_t has_conn;       /* -1 maybe, 0 no, 1 yes */
-  const bool has_pollset;    /* != 0: has a pollset function */
-  const bool leave_loop;     /* != 0: leave processing loop */
+  const int8_t has_pollset;    /* != 0: has a pollset function */
+  const int8_t leave_loop;     /* != 0: leave processing loop */
 };
 extern const struct multi_xfer_state mxfer_state[MSTATE_LAST];
 
